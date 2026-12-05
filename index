@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Mind Map | CBSE Class 12 Psychology</title>
+<style>
+:root {
+  --ch1: #4f46e5; --ch2: #7c3aed; --ch3: #059669; --ch4: #dc2626;
+  --ch5: #d97706; --ch6: #0891b2; --ch7: #db2777;
+  --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+  --border: #e2e8f0; --shadow: 0 4px 14px rgba(0,0,0,.07);
+  --header-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  --node-bg: #f1f5f9; --node-hover: #e2e8f0;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+  --border: #334155; --shadow: 0 4px 14px rgba(0,0,0,.3);
+  --header-bg: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+  --node-bg: #273548; --node-hover: #334155;
+}
+
+* { box-sizing: border-box; transition: background-color .2s, color .2s; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+
+header { background: var(--header-bg); color: white; padding: 1.6rem 1.2rem 1rem; text-align: center; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.25); backdrop-filter: blur(10px); }
+header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+header p { margin: 0; opacity: .92; font-size: .92rem; }
+
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: .9rem; align-items: center; }
+.search-wrapper { position: relative; display: inline-flex; align-items: center; }
+.controls input { padding: .48rem 2rem .48rem .8rem; border-radius: 8px; border: none; font-size: .88rem; min-width: 260px; background: white; color: #1e293b; outline: none; }
+[data-theme="dark"] .controls input { background: #334155; color: white; }
+.clear-search { position: absolute; right: 8px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; display: none; }
+.controls button { padding: .48rem .9rem; border-radius: 8px; border: none; font-size: .88rem; background: #818cf8; color: white; cursor: pointer; font-weight: 600; }
+.controls button:hover { background: #6366f1; }
+.theme-toggle { background: rgba(255,255,255,0.2) !important; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; padding: .7rem 1rem; background: var(--card); border-bottom: 1px solid var(--border); }
+.legend span { padding: .22rem .65rem; border-radius: 999px; font-size: .76rem; font-weight: 600; color: white; cursor: pointer; opacity: .88; }
+.legend span:hover { opacity: 1; transform: scale(1.05); }
+
+.container { max-width: 1150px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
+.chapter { background: var(--card); border-radius: 14px; margin-bottom: 1.15rem; box-shadow: var(--shadow); overflow: hidden; border-left: 6px solid; }
+.ch1 { border-color: var(--ch1); } .ch2 { border-color: var(--ch2); } .ch3 { border-color: var(--ch3); }
+.ch4 { border-color: var(--ch4); } .ch5 { border-color: var(--ch5); } .ch6 { border-color: var(--ch6); } .ch7 { border-color: var(--ch7); }
+
+.chapter-header { padding: .95rem 1.15rem; font-weight: 700; font-size: 1.12rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; background: var(--card); }
+.chapter-header:hover { background: var(--node-bg); }
+.chapter-header .icon { transition: transform .3s ease; }
+.chapter.open .chapter-header .icon { transform: rotate(90deg); }
+
+/* Smooth Accordions */
+.chapter-content { max-height: 0; overflow: hidden; padding: 0 1.1rem; transition: max-height .35s ease, padding .35s ease; }
+.chapter.open .chapter-content { max-height: 10000px; padding: .4rem 1.1rem 1.3rem; }
+
+.node { margin: .35rem 0 .35rem 1.1rem; }
+.node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: var(--node-bg); font-size: .96rem; color: var(--text); }
+.node-title:hover { background: var(--node-hover); }
+.node-children { max-height: 0; overflow: hidden; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid var(--border); transition: max-height .3s ease; }
+.node.open > .node-children { max-height: 5000px; }
+.node.open > .node-title .arrow { transform: rotate(90deg); }
+.arrow { transition: transform .2s ease; font-size: .72rem; }
+
+.leaf { margin: .22rem 0 .22rem 1.4rem; padding: .15rem 0; color: var(--text); opacity: 0.9; font-size: .9rem; }
+.kw { background: #fef3c7; color: #78350f; padding: 0 .22rem; border-radius: 3px; font-weight: 600; }
+[data-theme="dark"] .kw { background: #78350f; color: #fef3c7; }
+
+.def { background: #f0fdf4; color: #14532d; padding: .35rem .6rem; border-radius: 6px; margin: .3rem 0; border-left: 3px solid #86efac; font-size: .9rem; }
+[data-theme="dark"] .def { background: #064e3b; color: #ecfdf5; border-left-color: #059669; }
+
+.point { margin-left: 1.6rem; font-size: .89rem; }
+
+/* Progress Checkbox */
+.progress-check { margin-right: .5rem; cursor: pointer; transform: scale(1.1); accent-color: var(--ch1); }
+.chapter.completed { opacity: 0.75; }
+
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .84rem; }
+@media (max-width: 640px) { header h1 { font-size: 1.28rem; } .controls input { min-width: 100%; } }
+</style>
+
+<script>
+  const GA_MEASUREMENT_ID = "";
+  if (GA_MEASUREMENT_ID) {
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag
