@@ -89,4 +89,377 @@ header p { margin: 0; opacity: .92; font-size: .92rem; }
     document.head.appendChild(gaScript);
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
-    window.gtag
+    window.gtag = gtag;
+    gtag("js", new Date());
+    gtag("config", GA_MEASUREMENT_ID);
+  }
+</script>
+</head>
+<body>
+<header>
+  <h1>🧠 Interactive Mind Map</h1>
+  <p>CBSE Class 12 Psychology • Revision Hub</p>
+  <div class="controls">
+    <div class="search-wrapper">
+      <input type="search" id="search" placeholder="🔍 Search concept, psychologist, keyword…">
+      <button class="clear-search" id="clearSearch" onclick="clearSearchBox()">×</button>
+    </div>
+    <button onclick="expandAll()">Expand All</button>
+    <button onclick="collapseAll()">Collapse All</button>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+  </div>
+</header>
+
+<div class="legend">
+  <span style="background:var(--ch1)" onclick="jumpTo('ch1')">Ch 1 Attributes</span>
+  <span style="background:var(--ch2)" onclick="jumpTo('ch2')">Ch 2 Self & Personality</span>
+  <span style="background:var(--ch3)" onclick="jumpTo('ch3')">Ch 3 Life Challenges</span>
+  <span style="background:var(--ch4)" onclick="jumpTo('ch4')">Ch 4 Disorders</span>
+  <span style="background:var(--ch5)" onclick="jumpTo('ch5')">Ch 5 Therapies</span>
+  <span style="background:var(--ch6)" onclick="jumpTo('ch6')">Ch 6 Attitudes</span>
+  <span style="background:var(--ch7)" onclick="jumpTo('ch7')">Ch 7 Groups</span>
+</div>
+
+<div class="container" id="map">
+
+<!-- ======================== CHAPTER 1 ======================== -->
+<div class="chapter ch1" id="ch1" data-id="ch1">
+  <div class="chapter-header" onclick="toggleChapter(event, this)">
+    <span><input type="checkbox" class="progress-check" onclick="saveProgress(event, this)"> Chapter 1 • Variations in Psychological Attributes</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Introduction & Individual Differences</div>
+      <div class="node-children">
+        <div class="def"><strong>Individual differences</strong> refer to the distinctiveness and variations among people’s characteristics and behaviour patterns. People differ in physical attributes as well as psychological attributes.</div>
+        <div class="leaf"><span class="kw">Situationism</span>: The view that behaviour is influenced more by situational factors and circumstances than by personal traits alone.</div>
+        <div class="leaf">Study of individual differences has been a major concern since Galton.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Assessment of Psychological Attributes</div>
+      <div class="node-children">
+        <div class="leaf">Psychological attributes are multi-dimensional and complex. They range from simple reaction time to global concepts like happiness.</div>
+        <div class="leaf"><span class="kw">Formal assessment</span>: Standardised, objective, organised procedures.</div>
+        <div class="leaf"><span class="kw">Informal assessment</span>: Varies from person to person; open to subjective interpretation.</div>
+        <div class="leaf"><strong>Methods of assessment</strong>: Psychological tests, Interview, Case study, Observation, Self-report.</div>
+        <div class="leaf"><strong>Domains of psychological attributes</strong>: Intelligence, Aptitude, Interest, Personality, Values.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Intelligence – Meaning & Definitions</div>
+      <div class="node-children">
+        <div class="def"><strong>Intelligence</strong> is the global capacity to understand the world, think rationally, and use available resources effectively when faced with challenges.</div>
+        <div class="leaf">Alfred Binet: Ability to judge well, understand well, and reason well.</div>
+        <div class="leaf">Wechsler: Global capacity to act purposefully, think rationally, and deal effectively with the environment.</div>
+        <div class="leaf">Gardner & Sternberg: Ability to adapt, shape, or select environments.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Theories of Intelligence</div>
+      <div class="node-children">
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Psychometric Approaches</div>
+          <div class="node-children">
+            <div class="leaf"><span class="kw">Spearman’s Two-factor Theory</span>: General factor (g) present in all tasks + Specific factors (s) for particular tasks. Used factor analysis.</div>
+            <div class="leaf"><span class="kw">Thurstone’s Primary Mental Abilities</span>: Intelligence consists of 7 relatively independent abilities.</div>
+            <div class="leaf"><span class="kw">Guilford’s Structure of Intellect (SOI)</span>: Classifies intellectual traits into three dimensions – Operations, Contents, and Products.</div>
+            <div class="leaf"><span class="kw">Arthur Jensen</span>: Hierarchical model – Level I (associative learning) and Level II (cognitive competence).</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Information Processing Approaches</div>
+          <div class="node-children">
+            <div class="leaf"><span class="kw">PASS Model</span>: Planning, Attention-arousal, Simultaneous processing, Successive processing.</div>
+            <div class="leaf"><span class="kw">Gardner’s Theory of Multiple Intelligences</span>: Eight distinct intelligences.</div>
+            <div class="leaf"><span class="kw">Sternberg’s Triarchic Theory</span>: Componential, Experiential, and Contextual intelligence.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Measurement of Intelligence & Variations</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Mental Age (MA)</span> and <span class="kw">Chronological Age (CA)</span>.</div>
+        <div class="leaf"><span class="kw">IQ</span> (William Stern) = (MA / CA) × 100. Average IQ = 100.</div>
+        <div class="leaf">IQ scores follow a normal (bell-shaped) distribution.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Culture, Emotional Intelligence, Aptitude & Creativity</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Culture and Intelligence</span>: Western technological intelligence vs Indian integral intelligence (Buddhi).</div>
+        <div class="leaf"><span class="kw">Emotional Intelligence</span>: Ability to monitor and manage emotions.</div>
+        <div class="def"><strong>Aptitude</strong>: Individual’s underlying potential for acquiring skills.</div>
+        <div class="leaf"><span class="kw">Creativity</span>: Ability to produce novel and useful ideas via divergent thinking.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 2 ======================== -->
+<div class="chapter ch2" id="ch2" data-id="ch2">
+  <div class="chapter-header" onclick="toggleChapter(event, this)">
+    <span><input type="checkbox" class="progress-check" onclick="saveProgress(event, this)"> Chapter 2 • Self and Personality</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Concept of Self</div>
+      <div class="node-children">
+        <div class="def"><strong>Self</strong> is the totality of an individual’s conscious experiences, ideas, thoughts, and feelings.</div>
+        <div class="leaf"><span class="kw">Personal identity</span> vs <span class="kw">Social identity</span>.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Cognitive and Behavioural Aspects of Self</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Self-concept</span>, <span class="kw">Self-esteem</span>, <span class="kw">Self-efficacy</span>, and <span class="kw">Self-regulation</span>.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Concept of Personality</div>
+      <div class="node-children">
+        <div class="def"><strong>Personality</strong> refers to our characteristic ways of responding to individuals and situations.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Major Approaches to Personality</div>
+      <div class="node-children">
+        <div class="leaf">Type Approaches, Trait Approaches (Cattell, Eysenck, Big Five OCEAN), Psychodynamic Approach (Freud), Behavioural, Cultural, and Humanistic Approaches (Rogers, Maslow).</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Assessment of Personality</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Self-report measures</span> (MMPI, 16PF) and <span class="kw">Projective techniques</span> (Rorschach, TAT).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 3 ======================== -->
+<div class="chapter ch3" id="ch3" data-id="ch3">
+  <div class="chapter-header" onclick="toggleChapter(event, this)">
+    <span><input type="checkbox" class="progress-check" onclick="saveProgress(event, this)"> Chapter 3 • Meeting Life Challenges</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Nature, Types and Sources of Stress</div>
+      <div class="node-children">
+        <div class="def"><strong>Stress</strong> is the non-specific response of the body to any demand (Hans Selye). Eustress vs Distress.</div>
+        <div class="leaf">Lazarus’s Cognitive Appraisal Theory (Primary and Secondary appraisal).</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> General Adaptation Syndrome (GAS)</div>
+      <div class="node-children">
+        <div class="leaf">1. Alarm Reaction → 2. Resistance → 3. Exhaustion.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Coping with Stress & Positive Health</div>
+      <div class="node-children">
+        <div class="leaf">Problem-focused vs Emotion-focused coping. Hardiness (Commitment, Control, Challenge).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 4 ======================== -->
+<div class="chapter ch4" id="ch4" data-id="ch4">
+  <div class="chapter-header" onclick="toggleChapter(event, this)">
+    <span><input type="checkbox" class="progress-check" onclick="saveProgress(event, this)"> Chapter 4 • Psychological Disorders</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Concepts of Abnormality</div>
+      <div class="node-children">
+        <div class="def">The <span class="kw">Four Ds</span>: Deviance, Distress, Dysfunction, Danger.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Classification & Major Disorders</div>
+      <div class="node-children">
+        <div class="leaf">DSM-5 and ICD-10/11. Anxiety, OCD, PTSD, Somatic, Dissociative, Depressive, Bipolar, Schizophrenia, and Neurodevelopmental disorders.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 5 ======================== -->
+<div class="chapter ch5" id="ch5" data-id="ch5">
+  <div class="chapter-header" onclick="toggleChapter(event, this)">
+    <span><input type="checkbox" class="progress-check" onclick="saveProgress(event, this)"> Chapter 5 • Therapeutic Approaches</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Types of Psychotherapies</div>
+      <div class="node-children">
+        <div class="leaf">Psychodynamic Therapy, Behaviour Therapy (Systematic Desensitisation, Token Economy), Cognitive Therapies (REBT, Beck’s Cognitive Therapy), and Humanistic-Existential Therapies (Client-centred, Logotherapy).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 6 ======================== -->
+<div class="chapter ch6" id="ch6" data-id="ch6">
+  <div class="chapter-header" onclick="toggleChapter(event, this)">
+    <span><input type="checkbox" class="progress-check" onclick="saveProgress(event, this)"> Chapter 6 • Attitude and Social Cognition</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Nature and Components of Attitudes</div>
+      <div class="node-children">
+        <div class="def">An <strong>attitude</strong> is a state of mind with an evaluative feature. <span class="kw">A-B-C Components</span>: Affective, Behavioural, Cognitive.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Attitude Change & Prejudice</div>
+      <div class="node-children">
+        <div class="leaf">Balance Theory, Cognitive Dissonance (Festinger). Stereotypes, Prejudice, and Discrimination.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 7 ======================== -->
+<div class="chapter ch7" id="ch7" data-id="ch7">
+  <div class="chapter-header" onclick="toggleChapter(event, this)">
+    <span><input type="checkbox" class="progress-check" onclick="saveProgress(event, this)"> Chapter 7 • Social Influence and Group Processes</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Groups & Group Structure</div>
+      <div class="node-children">
+        <div class="def">A <strong>group</strong> is an organised system of individuals who interact and are interdependent. Tuckman’s stages: Forming, Storming, Norming, Performing, Adjourning.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Influence of Group on Behaviour</div>
+      <div class="node-children">
+        <div class="leaf">Social Facilitation, Social Loafing, Group Polarisation, and Groupthink.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  Interactive Mind Map for CBSE Class 12 Psychology (NCERT Chapters 1–7) • 2026-27 Edition<br>
+  Designed for deep understanding and high scoring in board exams.<br>
+  Click nodes to expand • Use search for instant revision.
+</div>
+
+<script>
+function toggleChapter(e, header) {
+  if (e.target.tagName === 'INPUT') return; // Don't toggle chapter when clicking checkbox
+  header.parentElement.classList.toggle('open');
+}
+
+function toggleNode(title) { 
+  title.parentElement.classList.toggle('open'); 
+}
+
+function expandAll() { 
+  document.querySelectorAll('.chapter, .node').forEach(el => el.classList.add('open')); 
+}
+
+function collapseAll() { 
+  document.querySelectorAll('.chapter, .node').forEach(el => el.classList.remove('open')); 
+}
+
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('open'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+
+// Search handling with clear button
+const searchInput = document.getElementById('search');
+const clearBtn = document.getElementById('clearSearch');
+
+searchInput.addEventListener('input', function(e) {
+  const q = e.target.value.toLowerCase().trim();
+  clearBtn.style.display = q ? 'block' : 'none';
+  const chapters = document.querySelectorAll('.chapter');
+  
+  if (!q) { 
+    chapters.forEach(ch => { 
+      ch.style.display = ''; 
+      ch.querySelectorAll('.leaf, .node-title, .def').forEach(el => el.style.background = '');
+    }); 
+    return; 
+  }
+  
+  chapters.forEach(ch => {
+    const text = ch.textContent.toLowerCase();
+    if (text.includes(q)) {
+      ch.style.display = '';
+      ch.classList.add('open');
+      ch.querySelectorAll('.node').forEach(n => n.classList.add('open'));
+      ch.querySelectorAll('.leaf, .node-title, .def').forEach(el => {
+        el.style.background = el.textContent.toLowerCase().includes(q) ? '#fef08a' : '';
+      });
+    } else { 
+      ch.style.display = 'none'; 
+    }
+  });
+});
+
+function clearSearchBox() {
+  searchInput.value = '';
+  clearBtn.style.display = 'none';
+  searchInput.dispatchEvent(new Event('input'));
+  searchInput.focus();
+}
+
+// Dark Mode Toggle
+function toggleTheme() {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+}
+
+// Load saved theme and progress on startup
+window.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  // Load progress checkboxes
+  const savedProgress = JSON.parse(localStorage.getItem('psych_progress') || '{}');
+  document.querySelectorAll('.chapter').forEach(ch => {
+    const id = ch.getAttribute('data-id');
+    const checkbox = ch.querySelector('.progress-check');
+    if (savedProgress[id]) {
+      checkbox.checked = true;
+      ch.classList.add('completed');
+    }
+  });
+});
+
+function saveProgress(e, checkbox) {
+  e.stopPropagation();
+  const chapter = checkbox.closest('.chapter');
+  const id = chapter.getAttribute('data-id');
+  
+  let savedProgress = JSON.parse(localStorage.getItem('psych_progress') || '{}');
+  if (checkbox.checked) {
+    savedProgress[id] = true;
+    chapter.classList.add('completed');
+  } else {
+    delete savedProgress[id];
+    chapter.classList.remove('completed');
+  }
+  localStorage.setItem('psych_progress', JSON.stringify(savedProgress));
+}
+</script>
+</body>
+</html>
